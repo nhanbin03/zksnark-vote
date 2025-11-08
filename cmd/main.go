@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 	"zksnark-vote/internal/actors/authority"
-	"zksnark-vote/internal/actors/verifier"
 	"zksnark-vote/internal/actors/voter"
 )
 
@@ -48,7 +47,7 @@ func main() {
 		proofPath := fs.String("proof-file", "data/proof/proof.json", "Path to proof file")
 		publicDir := fs.String("public-dir", "data/public", "Public directory")
 		fs.Parse(os.Args[2:])
-		err := verifier.Verify(*proofPath, *publicDir)
+		err := authority.Verify(*proofPath, *publicDir)
 		if err != nil {
 			fmt.Println("Error verifying proof:", err)
 		}

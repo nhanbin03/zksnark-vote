@@ -1,4 +1,4 @@
-package verifier
+package authority
 
 import (
 	"bytes"
